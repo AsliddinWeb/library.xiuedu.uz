@@ -3,6 +3,16 @@
   <ul class="card divide-y divide-[color:var(--color-line)] overflow-hidden">
     {% for m in matches %}
       <li>
+        {% if m.is_staff_card %}
+        <div class="flex items-center gap-3 px-4 py-3 opacity-80">
+          <span class="avatar !size-10 !text-xs">{{ m.display_name|slice:":1" }}</span>
+          <span class="min-w-0 flex-1">
+            <b class="block truncate">{{ m.display_name }}</b>
+            <span class="help block">{{ m.card_number }} · kutubxona xodimi — unga kitob berilmaydi</span>
+          </span>
+          <span class="badge badge-neutral">Xodim</span>
+        </div>
+        {% else %}
         <a href="{% url 'panel:desk' %}?patron={{ m.pk }}" hx-get="{% url 'panel:desk' %}?patron={{ m.pk }}"
            hx-target="#desk" hx-swap="outerHTML" hx-push-url="true"
            class="flex items-center gap-3 px-4 py-3 transition-colors hover:bg-[color:var(--color-brand-soft)]">
@@ -14,6 +24,7 @@
           {% if m.status != 'ACTIVE' %}<span class="badge badge-danger">{{ m.get_status_display }}</span>{% endif %}
           {% include "ui/_icon.html" with name="chevron-right" class="size-4 flex-none" %}
         </a>
+        {% endif %}
       </li>
     {% endfor %}
   </ul>

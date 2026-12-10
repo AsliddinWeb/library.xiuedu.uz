@@ -11,6 +11,7 @@ from django.db.models import Case, IntegerField, Q, Value, When
 from book_app.models import Book, Item
 from book_app.search import search_books
 from user_app.models import Patron
+from user_app.roles import is_library_staff
 
 PATRON_LIMIT = 8
 BOOK_LIMIT = 8
@@ -22,6 +23,19 @@ def _patrons():
                                          'user__employe_profile')
 
 
+def mark_staff_cards(patrons):
+    """Kutubxona xodimiga tegishli kartalarni `is_staff_card` bilan belgilaydi.
+
+    Xodim hisobi bilan kitob berilmaydi (`Patron.borrow_blocks`), lekin eski
+    kartalar bazada qolgan bo'lishi mumkin. Desk ularni tanlab bo'lmaydigan,
+    sababi aytilgan holda ko'rsatadi — xodim tanlab, keyin rad javobini ko'rmasin.
+    """
+    patrons = list(patrons)
+    for patron in patrons:
+        patron.is_staff_card = bool(patron.user_id and is_library_staff(patron.user))
+    return patrons
+
+
 def exact_patrons(code):
     """Bilet raqami yoki HEMIS/login identifikatori to'liq mos kelgan a'zolar."""
     code = (code or '').strip()
@@ -29,8 +43,8 @@ def exact_patrons(code):
         return []
     by_card = list(_patrons().filter(card_number__iexact=code))
     if by_card:
-        return by_card
-    return list(_patrons().filter(
+        return mark_staff_cards(by_card)
+    return mark_staff_cards(_patrons().filter(
         Q(user__username__iexact=code) | Q(user__hemis_uuid__iexact=code)
         | Q(user__university_id__iexact=code))[:PATRON_LIMIT])
 
@@ -47,7 +61,7 @@ def search_patrons(query):
             | Q(phone__icontains=word) | Q(user__username__icontains=word)
             | Q(user__first_name__icontains=word) | Q(user__second_name__icontains=word)
             | Q(user__student_profile__group__icontains=word))
-    return list(patrons.order_by('user__second_name', 'full_name')[:PATRON_LIMIT])
+    return mark_staff_cards(patrons.order_by('user__second_name', 'full_name')[:PATRON_LIMIT])
 
 
 def _items():

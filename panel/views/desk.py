@@ -46,9 +46,13 @@ def _patron(request, pk):
     """A'zo ma'lumotlari faqat berish ruxsati borga ochiladi."""
     if not pk or not str(pk).isdigit() or not has_perm(request.user, Perms.CIRC_CHECKOUT):
         return None
-    return (Patron.objects.select_related('user', 'category', 'user__student_profile',
-                                          'user__employe_profile')
-            .filter(pk=pk).first())
+    patron = (Patron.objects.select_related('user', 'category', 'user__student_profile',
+                                            'user__employe_profile')
+              .filter(pk=pk).first())
+    # Xodim kartasi tanlanmaydi: u bilan kitob berilmaydi (qarang: `lookup.mark_staff_cards`)
+    if patron is not None and lookup.mark_staff_cards([patron])[0].is_staff_card:
+        return None
+    return patron
 
 
 def _patron_panel(patron):
@@ -102,9 +106,13 @@ def _respond(request, mode, patron=None, *, message='', level='success', **extra
 
 
 def _result(request, mode, patron, result, **extra):
-    """`loans.Result` ni javobga aylantiradi."""
-    return _respond(request, mode, patron, message=result.message,
-                    level='success' if result.ok else 'danger', result=result, **extra)
+    """`loans.Result` ni javobga aylantiradi.
+
+    Muvaffaqiyat xabari sahifada doimiy kartada turadi, shuning uchun toast
+    faqat rad etilganda chiqadi (xabar ikki marta ko'rinmasin).
+    """
+    return _respond(request, mode, patron, message='' if result.ok else result.message,
+                    level='danger', result=result, **extra)
 
 
 def _override_flag(request):
@@ -128,7 +136,7 @@ def desk(request):
 
     if mode == CHECKOUT and query and not patron:
         exact = lookup.exact_patrons(query)
-        if len(exact) == 1:
+        if len(exact) == 1 and not exact[0].is_staff_card:
             patron = exact[0]
         else:
             matches = exact or lookup.search_patrons(query)
@@ -199,6 +207,10 @@ def desk_checkout(request):
         if len(exact) != 1:
             if not exact:
                 other = lookup.exact_patrons(code)
+                if len(other) == 1 and other[0].is_staff_card:
+                    return _respond(request, CHECKOUT, patron, level='warning', due=due_raw,
+                                    message=f"{other[0].display_name} — kutubxona xodimi, "
+                                            "unga kitob berilmaydi.")
                 if len(other) == 1:
                     # Skanerga keyingi a'zoning bileti tushdi
                     return _respond(request, CHECKOUT, other[0],

@@ -5,17 +5,17 @@
 </div>
 {% include "panel/circulation/_state.html" %}
 {% if page_obj.object_list %}
-  <div class="table-wrap">
-    <table class="table">
+  <div class="table-wrap table-stack-wrap">
+    <table class="table table-stack">
       <thead><tr><th>A'zo</th><th>Kitob</th><th class="table-num">Summa (so'm)</th><th>Holati</th><th></th></tr></thead>
       <tbody>
         {% for fine in page_obj %}
           <tr>
             <td>{% include "panel/circulation/_borrower.html" with patron=fine.patron name=fine.borrower_name %}</td>
-            <td class="min-w-56">{{ fine.rental.copy.book.title }}
+            <td class="min-w-56" data-label="Kitob">{{ fine.rental.copy.book.title }}
               <span class="help block">{% if fine.days_overdue %}{{ fine.days_overdue }} kun kechikish{% endif %}{% if fine.note %}{% if fine.days_overdue %} · {% endif %}{{ fine.note }}{% endif %}</span></td>
-            <td class="table-num font-semibold">{{ fine.amount|floatformat:"0g" }}</td>
-            <td>
+            <td class="table-num font-semibold" data-label="Summa (so'm)">{{ fine.amount|floatformat:"0g" }}</td>
+            <td data-label="Holati">
               {% if fine.is_waived %}{% include "ui/_badge.html" with text="Kechirilgan" variant="neutral" dot=1 %}
               {% elif fine.is_paid %}{% include "ui/_badge.html" with text="To'langan" variant="success" dot=1 %}
               {% else %}{% include "ui/_badge.html" with text="To'lanmagan" variant="danger" dot=1 %}{% endif %}

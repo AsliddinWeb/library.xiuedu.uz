@@ -1,18 +1,18 @@
 {% include "panel/circulation/_state.html" %}
 {% if page_obj.object_list %}
-  <div class="table-wrap">
-    <table class="table">
+  <div class="table-wrap table-stack-wrap">
+    <table class="table table-stack">
       <thead><tr><th>A'zo</th><th>Kitob</th><th>Berilgan</th><th>Muddat</th><th></th></tr></thead>
       <tbody>
         {% for rental in page_obj %}
           <tr>
             <td>{% include "panel/circulation/_borrower.html" with patron=rental.patron name=rental.borrower_name %}</td>
-            <td class="min-w-56">
+            <td class="min-w-56" data-label="Kitob">
               <a href="{% url 'panel:item_detail' rental.copy_id %}" class="hover:underline">{{ rental.copy.book.title }}</a>
               <span class="help block font-mono">{{ rental.copy.barcode|default:rental.copy.inventory_number }}</span>
             </td>
-            <td class="whitespace-nowrap text-[color:var(--color-content-muted)]">{{ rental.borrowed_date|date:"d.m.Y"|default:"—" }}</td>
-            <td class="whitespace-nowrap">
+            <td class="whitespace-nowrap text-[color:var(--color-content-muted)]" data-label="Berilgan">{{ rental.borrowed_date|date:"d.m.Y"|default:"—" }}</td>
+            <td class="whitespace-nowrap" data-label="Muddat">
               {% if rental.return_date %}
                 {% include "ui/_badge.html" with text="Qaytarilgan" variant="success" dot=1 %}
                 <span class="help mt-1 block">{{ rental.return_date|date:"d.m.Y" }}</span>
@@ -31,11 +31,11 @@
                   {% if "circ.checkin" in perms_flags %}
                     <button type="button" class="btn btn-secondary btn-sm" hx-post="{% url 'panel:rental_return' rental.pk %}" hx-include="#circ-view, #circ-page, #circ-q"
                             data-confirm="«{{ rental.copy.book.title|truncatechars:80 }}» qabul qilinsinmi?" data-confirm-tone="primary" data-confirm-label="Qabul qilish">Qabul qilish</button>
-                    <button type="button" class="btn btn-ghost btn-icon btn-sm" aria-label="Yo'qolgan deb belgilash" data-tip="Yo'qolgan"
+                    <button type="button" class="btn btn-ghost btn-sm" title="Kitob yo'qolgan deb belgilanadi va to'lov yoziladi"
                             hx-post="{% url 'panel:rental_lost' rental.pk %}" hx-include="#circ-view, #circ-page, #circ-q"
                             data-form-title="Kitob yo'qolgan deb belgilansinmi?" data-form-label="Belgilash"
                             data-form='[{"name": "amount", "label": "Kitob uchun to&#39;lov (so&#39;m)", "type": "number", "value": "{{ rental.copy.price|default:0|floatformat:"0u" }}"}, {"name": "note", "label": "Izoh", "required": false}]'>
-                      {% include "ui/_icon.html" with name="alert" class="size-4" %}
+                      Yo'qolgan
                     </button>
                   {% endif %}
                 </div>

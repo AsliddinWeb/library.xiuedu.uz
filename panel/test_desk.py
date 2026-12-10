@@ -54,11 +54,40 @@ class DeskPageTests(DeskFixture):
         self.assertNotContains(response, 'ALIYEV')
 
 
+class DeskStaffCardTests(DeskFixture):
+    """Xodim hisobining eski kartasi: tanlab bo'lmaydi, sababi aytiladi."""
+
+    def setUp(self):
+        super().setUp()
+        employee = make_employee(first_name='Bobur', second_name='Sodiqov')
+        self.staff_card = get_or_create_patron(employee)
+        employee.employe_profile.roles.add(Role.objects.get_or_create(name='LibraryAdmin')[0])
+
+    def test_scanned_staff_card_is_not_selected(self):
+        response = self.client.get('/panel/desk/', {'q': self.staff_card.card_number},
+                                   HTTP_HX_REQUEST='true')
+        self.assertContains(response, "kutubxona xodimi")
+        self.assertNotContains(response, 'name="code"')
+        self.assertNotContains(response, f'?patron={self.staff_card.pk}')
+
+    def test_direct_link_does_not_select_staff_card(self):
+        response = self.client.get('/panel/desk/', {'patron': self.staff_card.pk})
+        self.assertContains(response, "zoni tanlang")
+
+    def test_scanning_staff_card_while_lending_keeps_current_patron(self):
+        response = self.post('checkout', {'patron': self.patron.pk,
+                                          'code': self.staff_card.card_number})
+        self.assertContains(response, 'KARIMOVA DILNOZA')
+        self.assertIn("kutubxona xodimi", self.toast(response)['text'])
+        self.assertEqual(Rental.objects.count(), 0)
+
+
 class DeskCheckoutTests(DeskFixture):
     def test_barcode_lends_immediately(self):
         response = self.lend()
 
-        self.assertEqual(self.toast(response)['level'], 'success')
+        self.assertContains(response, 'notice-success')
+        self.assertNotIn('HX-Trigger', response.headers)
         self.assertTrue(Rental.objects.filter(patron=self.patron, copy=self.item,
                                               return_date__isnull=True).exists())
 

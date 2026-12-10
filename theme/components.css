@@ -286,6 +286,40 @@
   .table-num { text-align: right; font-variant-numeric: tabular-nums; }
   .table-actions { display: flex; align-items: center; gap: 0.25rem; justify-content: flex-end; }
 
+  /* Telefonda jadval qatori kartaga aylanadi: sarlavha yashirinadi, har katak
+     `data-label` bilan o'z yorlig'ini ko'rsatadi, tugmalar pastda qoladi. */
+  @media (max-width: 47.99rem) {
+    .table-stack-wrap { overflow: visible; background: none; border: 0; border-radius: 0; }
+    .table-stack, .table-stack tbody, .table-stack tr, .table-stack td { display: block; width: 100%; }
+    .table-stack thead { display: none; }
+    .table-stack tbody { display: grid; gap: 0.75rem; }
+    .table-stack tbody tr {
+      padding: 0.25rem 0;
+      background-color: var(--color-surface-raised);
+      border: 1px solid var(--color-line);
+      border-radius: var(--ui-radius);
+    }
+    .table-stack tbody tr:hover td { background-color: transparent; }
+    .table-stack tbody td { padding: 0.5rem 1rem; border-bottom: 0; min-width: 0; }
+    .table-stack tbody td.min-w-56 { min-width: 0; }
+    .table-stack tbody td[data-label]::before {
+      content: attr(data-label);
+      display: block;
+      margin-bottom: 0.125rem;
+      font-size: var(--ui-text-sm);
+      font-weight: 600;
+      color: var(--color-content-muted);
+    }
+    .table-stack tbody td.table-num { text-align: left; }
+    .table-stack tbody td:last-child:not([data-label]) {
+      margin-top: 0.25rem;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--color-line);
+    }
+    .table-stack tbody td:last-child:not([data-label]):not(:has(*)) { display: none; }
+    .table-stack .table-actions { flex-wrap: wrap; justify-content: flex-start; gap: 0.5rem; }
+  }
+
   /* Saralanadigan sarlavha */
   .th-sort { cursor: pointer; user-select: none; }
   .th-sort:hover { color: var(--color-content); }

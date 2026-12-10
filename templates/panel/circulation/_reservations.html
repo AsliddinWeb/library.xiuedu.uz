@@ -1,15 +1,15 @@
 {% include "panel/circulation/_state.html" %}
 {% if page_obj.object_list %}
-  <div class="table-wrap">
-    <table class="table">
+  <div class="table-wrap table-stack-wrap">
+    <table class="table table-stack">
       <thead><tr><th>Kitob</th><th>A'zo</th><th>Yozilgan</th><th>Holati</th><th></th></tr></thead>
       <tbody>
         {% for hold in page_obj %}
           <tr>
             <td class="min-w-56"><a href="{% url 'panel:book_detail' hold.book_id %}" class="hover:underline">{{ hold.book.title }}</a></td>
             <td>{% include "panel/circulation/_borrower.html" with patron=hold.patron name=hold.borrower_name %}</td>
-            <td class="whitespace-nowrap text-[color:var(--color-content-muted)]">{{ hold.created_at|date:"d.m.Y H:i" }}</td>
-            <td>
+            <td class="whitespace-nowrap text-[color:var(--color-content-muted)]" data-label="Yozilgan">{{ hold.created_at|date:"d.m.Y H:i" }}</td>
+            <td data-label="Holati">
               {% if hold.status == 'AVAILABLE' %}
                 {% include "ui/_badge.html" with text="Tayyor" variant="success" dot=1 %}
                 {% if hold.hold_until %}<span class="help mt-1 block">{{ hold.hold_until|date:"d.m.Y" }} gacha saqlanadi</span>{% endif %}
