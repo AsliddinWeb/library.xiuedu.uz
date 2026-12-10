@@ -87,8 +87,8 @@
     </form>
     {% endif %}
 
-    <div class="table-wrap mt-3">
-      <table class="table">
+    <div class="table-wrap table-stack-wrap mt-3">
+      <table class="table table-stack">
         <thead>
           <tr>
             <th class="w-8"><span class="sr-only">Belgilash</span></th>
@@ -103,17 +103,17 @@
         <tbody>
           {% for copy in copies %}
           <tr>
-            <td>
+            <td data-label="Belgilash">
               <input type="checkbox" class="checkbox" value="{{ copy.pk }}" x-model="selected"
                      aria-label="Nusxani belgilash">
             </td>
-            <td class="font-mono text-xs">
+            <td data-label="Shtrix-kod" class="font-mono text-xs">
               <a href="{% url 'panel:item_detail' copy.pk %}" class="hover:underline">{{ copy.barcode|default:"—" }}</a>
             </td>
-            <td>{{ copy.inventory_number }}</td>
-            <td class="text-[color:var(--color-content-muted)]">{{ copy.item_type.name|default:"—" }}</td>
-            <td class="text-[color:var(--color-content-muted)]">{{ copy.location_text|truncatechars:34 }}</td>
-            <td>
+            <td data-label="Inventar">{{ copy.inventory_number }}</td>
+            <td data-label="Turi" class="text-[color:var(--color-content-muted)]">{{ copy.item_type.name|default:"—" }}</td>
+            <td data-label="Joylashuvi" class="text-[color:var(--color-content-muted)]">{{ copy.location_text|truncatechars:34 }}</td>
+            <td data-label="Holati">
               {% include "panel/partials/_item_status.html" with item=copy %}
             </td>
             <td>

@@ -43,18 +43,18 @@
     </div>
   </form>
 
-  <div class="table-wrap">
-    <table class="table">
+  <div class="table-wrap table-stack-wrap">
+    <table class="table table-stack">
       <thead><tr><th class="table-num">Qator</th><th>Kitob</th><th>Katalog</th><th class="table-num">Yil</th><th class="table-num">Nusxa</th><th>Natija</th></tr></thead>
       <tbody>
         {% for row in preview %}
           <tr>
-            <td class="table-num">{{ row.line }}</td>
-            <td class="min-w-64"><b class="block">{{ row.title|default:"—" }}</b><span class="help">{{ row.authors|join:", " }}</span></td>
-            <td>{{ row.category|default:"—" }}</td>
-            <td class="table-num">{{ row.year|default_if_none:"" }}</td>
-            <td class="table-num">{{ row.copies|default_if_none:0 }}</td>
-            <td>
+            <td data-label="Qator" class="table-num">{{ row.line }}</td>
+            <td class="stack-primary min-w-64"><b class="block">{{ row.title|default:"—" }}</b><span class="help">{{ row.authors|join:", " }}</span></td>
+            <td data-label="Katalog">{{ row.category|default:"—" }}</td>
+            <td data-label="Yil" class="table-num">{{ row.year|default_if_none:"" }}</td>
+            <td data-label="Nusxa" class="table-num">{{ row.copies|default_if_none:0 }}</td>
+            <td data-label="Natija" class="stack-full">
               {% if row.errors %}<span class="badge badge-danger">Xato</span><span class="error-text mt-1 block">{{ row.errors|join:"; " }}</span>
               {% elif row.existing %}<a href="{% url 'panel:book_detail' row.existing %}" class="badge badge-warning" target="_blank">Katalogda bor</a>
               {% else %}<span class="badge badge-success">Qo'shiladi</span>{% endif %}

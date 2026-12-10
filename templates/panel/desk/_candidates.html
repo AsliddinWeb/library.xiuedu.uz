@@ -1,7 +1,7 @@
 {% comment %}Matnli qidiruv yoki bir xil inventar raqami: qaysi nusxa berilishini xodim tanlaydi.{% endcomment %}
 {% if candidates %}
-  <div class="table-wrap">
-    <table class="table">
+  <div class="table-wrap table-stack-wrap">
+    <table class="table table-stack">
       <thead><tr><th>Nusxa</th><th>Holati</th><th></th></tr></thead>
       <tbody>
         {% for item in candidates %}
@@ -11,7 +11,7 @@
               <span class="help font-mono">{{ item.barcode|default:"—" }} · {{ item.inventory_number }}</span>
               {% if item.shelf_location or item.call_number %}<span class="help block">{{ item.location_text }}</span>{% endif %}
             </td>
-            <td>{% include "panel/partials/_item_status.html" %}</td>
+            <td data-label="Holati">{% include "panel/partials/_item_status.html" %}</td>
             <td>
               <div class="table-actions">
                 {% if item.status == 'AVAILABLE' or item.status == 'ON_HOLD_SHELF' or item.status == 'NOT_FOR_LOAN' %}

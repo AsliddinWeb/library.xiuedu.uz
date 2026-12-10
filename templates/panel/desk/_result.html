@@ -47,7 +47,7 @@
         {% if "circ.checkout" in perms_flags and returned.rental.patron_id %}
           · <a class="underline" href="{% url 'panel:desk' %}?patron={{ returned.rental.patron_id }}" hx-get="{% url 'panel:desk' %}?patron={{ returned.rental.patron_id }}" hx-push-url="true">{{ returned.rental.borrower_name }}</a>
         {% else %} · {{ returned.rental.borrower_name }}{% endif %}
-        {% if returned.rental.copy.shelf_location %} · Javon: {{ returned.rental.copy.shelf_location.directions }}{% endif %}
+        {% if returned.rental.copy.shelf_location %} · Joyi: {{ returned.rental.copy.shelf_location.directions }}{% endif %}
       </p>
 
       {% if returned.days_late %}

@@ -5,8 +5,8 @@
     {% include "ui/_icon.html" with name="printer" class="size-4" %} Shu ro'yxatga yorliq</a>
 </div>
 {% endif %}
-<div class="table-wrap">
-  <table class="table table-zebra">
+<div class="table-wrap table-stack-wrap">
+  <table class="table table-stack table-zebra">
     <thead>
       <tr>
         <th>Shtrix-kod</th>
@@ -22,14 +22,14 @@
     <tbody>
       {% for item in items %}
       <tr>
-        <td class="font-mono text-xs">
+        <td data-label="Shtrix-kod" class="font-mono text-xs">
           <a href="{% url 'panel:item_detail' item.pk %}" class="hover:underline">{{ item.barcode|default:"—" }}</a>
         </td>
-        <td class="font-medium">{{ item.book.title|truncatechars:38 }}</td>
-        <td>{{ item.inventory_number }}</td>
-        <td class="text-[color:var(--color-content-muted)]">{{ item.item_type.name|default:"—" }}</td>
-        <td class="text-[color:var(--color-content-muted)]">{{ item.location_text|truncatechars:38 }}</td>
-        <td>
+        <td class="stack-primary font-medium">{{ item.book.title|truncatechars:38 }}</td>
+        <td data-label="Inventar">{{ item.inventory_number }}</td>
+        <td data-label="Turi" class="text-[color:var(--color-content-muted)]">{{ item.item_type.name|default:"—" }}</td>
+        <td data-label="Joylashuvi" class="text-[color:var(--color-content-muted)]">{{ item.location_text|truncatechars:38 }}</td>
+        <td data-label="Holati">
           {% if item.status == 'AVAILABLE' %}{% include "ui/_badge.html" with text="Mavjud" variant="success" dot=1 %}
           {% elif item.status == 'ON_LOAN' %}{% include "ui/_badge.html" with text="Ijarada" variant="info" dot=1 %}
           {% elif item.status == 'NOT_FOR_LOAN' %}{% include "ui/_badge.html" with text="Faqat zalda" variant="warning" dot=1 %}
@@ -38,7 +38,7 @@
           {% elif item.status == 'DAMAGED' %}{% include "ui/_badge.html" with text="Shikastlangan" variant="danger" dot=1 %}
           {% else %}{% include "ui/_badge.html" with text=item.get_status_display variant="neutral" dot=1 %}{% endif %}
         </td>
-        <td class="table-num">{{ item.loan_count }}</td>
+        <td data-label="Berilgan" class="table-num">{{ item.loan_count }}</td>
         <td>
           <div class="table-actions">
             <a href="{% url 'panel:item_detail' item.pk %}" class="btn btn-ghost btn-icon btn-sm" aria-label="Ochish">

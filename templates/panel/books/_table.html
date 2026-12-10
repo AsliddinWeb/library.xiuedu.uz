@@ -1,7 +1,7 @@
 <span id="book-total" hx-swap-oob="true">{{ total }}</span>
 {% if page_obj.object_list %}
-  <div class="table-wrap">
-    <table class="table">
+  <div class="table-wrap table-stack-wrap">
+    <table class="table table-stack">
       <thead><tr><th>Kitob</th><th>Katalog</th><th class="table-num">Mavjud / jami</th><th>Foydalanish</th><th>Holati</th><th></th></tr></thead>
       <tbody>
         {% for book in page_obj %}
@@ -17,10 +17,10 @@
                 </span>
               </div>
             </td>
-            <td class="text-[color:var(--color-content-muted)]">{{ book.category.name }}</td>
-            <td class="table-num">{% if book.copies_total %}<b>{{ book.copies_avail }}</b><span class="text-[color:var(--color-content-subtle)]"> / {{ book.copies_total }}</span>{% else %}<span class="text-[color:var(--color-content-subtle)]">—</span>{% endif %}</td>
-            <td><span class="badge badge-{% if book.reading_mode == 'PHYSICAL' %}neutral{% elif book.reading_mode == 'DIGITAL' %}success{% else %}info{% endif %}">{{ book.get_reading_mode_display }}</span></td>
-            <td>{% if book.is_active %}{% include "ui/_badge.html" with text="Faol" variant="success" dot=1 %}{% else %}{% include "ui/_badge.html" with text="Nofaol" variant="neutral" dot=1 %}{% endif %}</td>
+            <td data-label="Katalog" class="text-[color:var(--color-content-muted)]">{{ book.category.name }}</td>
+            <td data-label="Mavjud / jami" class="table-num">{% if book.copies_total %}<b>{{ book.copies_avail }}</b><span class="text-[color:var(--color-content-subtle)]"> / {{ book.copies_total }}</span>{% else %}<span class="text-[color:var(--color-content-subtle)]">—</span>{% endif %}</td>
+            <td data-label="Foydalanish"><span class="badge badge-{% if book.reading_mode == 'PHYSICAL' %}neutral{% elif book.reading_mode == 'DIGITAL' %}success{% else %}info{% endif %}">{{ book.get_reading_mode_display }}</span></td>
+            <td data-label="Holati">{% if book.is_active %}{% include "ui/_badge.html" with text="Faol" variant="success" dot=1 %}{% else %}{% include "ui/_badge.html" with text="Nofaol" variant="neutral" dot=1 %}{% endif %}</td>
             <td>
               <div class="table-actions">
                 <a href="{% url 'panel:book_detail' book.pk %}" class="btn btn-ghost btn-icon btn-sm" aria-label="Ochish" data-tip="Nusxalar va ma'lumot">{% include "ui/_icon.html" with name="external" class="size-4" %}</a>

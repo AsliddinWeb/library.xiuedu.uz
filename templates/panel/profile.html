@@ -38,15 +38,15 @@
   <section class="card">
     <div class="card-head"><h2 class="card-title">Amallar tarixi</h2><span class="help">{{ history.paginator.count }} ta</span></div>
     {% if history.object_list %}
-      <div class="table-wrap border-0">
-        <table class="table">
+      <div class="table-wrap table-stack-wrap border-0">
+        <table class="table table-stack">
           <thead><tr><th>Vaqt</th><th>Amal</th><th>Tafsilot</th></tr></thead>
           <tbody>
             {% for log in history %}
               <tr>
-                <td class="whitespace-nowrap text-[color:var(--color-content-muted)]">{{ log.at|date:"d.m.Y H:i" }}</td>
-                <td class="whitespace-nowrap font-medium">{{ log.get_action_display }}</td>
-                <td class="min-w-56 text-[color:var(--color-content-muted)]">{{ log.note|default:log.object_repr }}</td>
+                <td data-label="Vaqt" class="whitespace-nowrap text-[color:var(--color-content-muted)]">{{ log.at|date:"d.m.Y H:i" }}</td>
+                <td data-label="Amal" class="whitespace-nowrap font-medium">{{ log.get_action_display }}</td>
+                <td data-label="Tafsilot" class="stack-full min-w-56 text-[color:var(--color-content-muted)]">{{ log.note|default:log.object_repr }}</td>
               </tr>
             {% endfor %}
           </tbody>

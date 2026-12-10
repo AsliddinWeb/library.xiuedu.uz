@@ -129,17 +129,17 @@
           <span class="help">{{ active_rentals|length }} ta faol</span>
         </div>
         {% if rentals %}
-          <div class="table-wrap border-0">
-            <table class="table">
+          <div class="table-wrap table-stack-wrap border-0">
+            <table class="table table-stack">
               <thead><tr><th>Kitob</th><th>Nusxa</th><th>Olingan</th><th>Muddat</th><th>Holat</th></tr></thead>
               <tbody>
                 {% for r in rentals %}
                 <tr>
                   <td class="font-medium">{{ r.copy.book.title|truncatechars:42 }}</td>
-                  <td class="font-mono text-xs">{{ r.copy.barcode|default:r.copy.inventory_number }}</td>
-                  <td>{{ r.borrowed_date|date:"d.m.Y"|default:"—" }}</td>
-                  <td>{{ r.due_date|date:"d.m.Y"|default:"—" }}</td>
-                  <td>
+                  <td data-label="Nusxa" class="font-mono text-xs">{{ r.copy.barcode|default:r.copy.inventory_number }}</td>
+                  <td data-label="Olingan">{{ r.borrowed_date|date:"d.m.Y"|default:"—" }}</td>
+                  <td data-label="Muddat">{{ r.due_date|date:"d.m.Y"|default:"—" }}</td>
+                  <td data-label="Holat">
                     {% if r.return_date %}{% include "ui/_badge.html" with text="Qaytarilgan" variant="neutral" %}
                     {% elif r.is_overdue %}{% include "ui/_badge.html" with text="Muddat o'tgan" variant="danger" dot=1 %}
                     {% else %}{% include "ui/_badge.html" with text="Ijarada" variant="info" dot=1 %}{% endif %}

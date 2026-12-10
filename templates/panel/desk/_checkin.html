@@ -24,14 +24,14 @@
     {% endif %}
 
     {% if return_candidates %}
-      <div class="table-wrap">
-        <table class="table">
+      <div class="table-wrap table-stack-wrap">
+        <table class="table table-stack">
           <thead><tr><th>Ijaradagi nusxa</th><th>A'zo</th><th></th></tr></thead>
           <tbody>
             {% for rental in return_candidates %}
               <tr>
                 <td><b class="block">{{ rental.copy.book.title }}</b><span class="help font-mono">{{ rental.copy.barcode|default:rental.copy.inventory_number }}</span></td>
-                <td>{{ rental.borrower_name }}<span class="help block">{{ rental.due_date|date:"d.m.Y" }} gacha</span></td>
+                <td data-label="A'zo">{{ rental.borrower_name }}<span class="help block">{{ rental.due_date|date:"d.m.Y" }} gacha</span></td>
                 <td><div class="table-actions">
                   <button type="button" class="btn btn-primary btn-sm" hx-post="{% url 'panel:desk_checkin' %}"
                           hx-vals='{"rental": "{{ rental.pk }}", "mode": "checkin"{% if damaged %}, "damaged": "1"{% endif %}}'>Qabul qilish</button>

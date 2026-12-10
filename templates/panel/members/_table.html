@@ -6,8 +6,8 @@
     {% include "ui/_icon.html" with name="printer" class="size-4" %} Shu ro'yxatga karta</a>
 </div>
 {% endif %}
-<div class="table-wrap">
-  <table class="table table-zebra">
+<div class="table-wrap table-stack-wrap">
+  <table class="table table-stack table-zebra">
     <thead>
       <tr>
         <th>Bilet</th>
@@ -23,26 +23,26 @@
     <tbody>
       {% for m in members %}
       <tr>
-        <td class="font-mono text-xs">{{ m.card_number }}</td>
-        <td class="font-medium">
+        <td data-label="Bilet" class="font-mono text-xs">{{ m.card_number }}</td>
+        <td class="stack-primary font-medium">
           <a href="{% url 'panel:member_detail' m.pk %}" class="hover:underline">{{ m.display_name }}</a>
           {% if not m.user_id %}<span class="badge badge-neutral ml-1">qo'lda</span>{% endif %}
         </td>
-        <td class="text-[color:var(--color-content-muted)]">{{ m.category.name }}</td>
-        <td class="text-[color:var(--color-content-muted)]">
+        <td data-label="Toifa" class="text-[color:var(--color-content-muted)]">{{ m.category.name }}</td>
+        <td data-label="Guruh / bo'lim" class="text-[color:var(--color-content-muted)]">
           {% if m.user.student_profile %}{{ m.user.student_profile.group|default:"—" }}
           {% elif m.user.employe_profile %}{{ m.user.employe_profile.department|default:"—"|truncatechars:28 }}
           {% else %}—{% endif %}
         </td>
-        <td>
+        <td data-label="Holati">
           {% if m.status == 'ACTIVE' %}{% include "ui/_badge.html" with text="Faol" variant="success" dot=1 %}
           {% elif m.status == 'BLOCKED' %}{% include "ui/_badge.html" with text="Bloklangan" variant="danger" dot=1 %}
           {% elif m.status == 'DEBT' %}{% include "ui/_badge.html" with text="Qarzdor" variant="warning" dot=1 %}
           {% elif m.status == 'EXPIRED' %}{% include "ui/_badge.html" with text="Muddati o'tgan" variant="warning" dot=1 %}
           {% else %}{% include "ui/_badge.html" with text="Yopilgan" variant="neutral" dot=1 %}{% endif %}
         </td>
-        <td class="table-num">{{ m.active_loans_count }}</td>
-        <td class="table-num">{% if m.balance %}<span class="text-[color:var(--color-danger-700)]">{{ m.balance|floatformat:"0g" }}</span>{% else %}—{% endif %}</td>
+        <td data-label="Ijara" class="table-num">{{ m.active_loans_count }}</td>
+        <td data-label="Qarz" class="table-num">{% if m.balance %}<span class="text-[color:var(--color-danger-700)]">{{ m.balance|floatformat:"0g" }}</span>{% else %}—{% endif %}</td>
         <td>
           <div class="table-actions">
             <a href="{% url 'panel:member_detail' m.pk %}" class="btn btn-ghost btn-icon btn-sm" aria-label="Ko'rish">

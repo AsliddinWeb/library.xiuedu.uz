@@ -113,16 +113,16 @@
   {# --------- Jarimalar --------- #}
   <div x-show="tab === 'fines'" x-cloak class="panel-in mt-5">
     {% if fines %}
-      <div class="table-wrap">
-        <table class="table">
+      <div class="table-wrap table-stack-wrap">
+        <table class="table table-stack">
           <thead><tr><th>Kitob</th><th>Kechikish</th><th class="table-num">Summa</th><th>Holat</th></tr></thead>
           <tbody>
             {% for fine in fines %}
             <tr>
               <td>{{ fine.rental.copy.book.title|truncatechars:42 }}</td>
-              <td>{{ fine.days_overdue }} kun</td>
-              <td class="table-num">{{ fine.amount|floatformat:"0g" }} so'm</td>
-              <td>{% include "ui/_badge.html" with text="To'lanmagan" variant="danger" dot=1 %}</td>
+              <td data-label="Kechikish">{{ fine.days_overdue }} kun</td>
+              <td data-label="Summa" class="table-num">{{ fine.amount|floatformat:"0g" }} so'm</td>
+              <td data-label="Holat">{% include "ui/_badge.html" with text="To'lanmagan" variant="danger" dot=1 %}</td>
             </tr>
             {% endfor %}
           </tbody>
@@ -136,15 +136,15 @@
   {# --------- Tarix --------- #}
   <div x-show="tab === 'history'" x-cloak class="panel-in mt-5">
     {% if rental_history %}
-      <div class="table-wrap">
-        <table class="table table-zebra">
+      <div class="table-wrap table-stack-wrap">
+        <table class="table table-stack table-zebra">
           <thead><tr><th>Kitob</th><th>Olingan</th><th>Qaytarilgan</th></tr></thead>
           <tbody>
             {% for rental in rental_history %}
             <tr>
               <td>{{ rental.copy.book.title|truncatechars:46 }}</td>
-              <td>{{ rental.borrowed_date|date:"d.m.Y"|default:"—" }}</td>
-              <td>{{ rental.return_date|date:"d.m.Y" }}</td>
+              <td data-label="Olingan">{{ rental.borrowed_date|date:"d.m.Y"|default:"—" }}</td>
+              <td data-label="Qaytarilgan">{{ rental.return_date|date:"d.m.Y" }}</td>
             </tr>
             {% endfor %}
           </tbody>

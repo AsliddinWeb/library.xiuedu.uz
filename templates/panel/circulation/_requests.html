@@ -7,7 +7,7 @@
         {% for req in page_obj %}
           <tr>
             <td>{% include "panel/circulation/_borrower.html" with patron=req.patron name=req.borrower_name %}</td>
-            <td class="min-w-56" data-label="Kitob">
+            <td class="stack-full min-w-56" data-label="Kitob">
               <a href="{% url 'panel:book_detail' req.book_id %}" class="hover:underline">{{ req.book.title }}</a>
               {% if req.status == 'PENDING' %}<span class="help block">{% if req.free_copies %}{{ req.free_copies }} ta nusxa bo'sh{% else %}Bo'sh nusxa yo'q{% endif %}</span>{% endif %}
             </td>

@@ -27,17 +27,17 @@
   {# ---------------- Filiallar ---------------- #}
   <div x-show="tab === 'library'" class="grid grid-cols-1 gap-4 lg:grid-cols-3 [&>*]:min-w-0">
     <div class="lg:col-span-2">
-      <div class="table-wrap">
-        <table class="table">
+      <div class="table-wrap table-stack-wrap">
+        <table class="table table-stack">
           <thead><tr><th>Kod</th><th>Nomi</th><th>Turi</th><th class="table-num">Nusxa</th><th>Holat</th><th></th></tr></thead>
           <tbody>
             {% for lib in libraries %}
             <tr>
-              <td class="font-mono text-xs">{{ lib.code }}</td>
-              <td class="font-medium">{{ lib.name }}</td>
-              <td class="text-[color:var(--color-content-muted)]">{{ lib.get_kind_display }}</td>
-              <td class="table-num">{{ lib.items_total }}</td>
-              <td>{% if lib.is_active %}{% include "ui/_badge.html" with text="Faol" variant="success" %}{% else %}{% include "ui/_badge.html" with text="Nofaol" variant="neutral" %}{% endif %}</td>
+              <td data-label="Kod" class="font-mono text-xs">{{ lib.code }}</td>
+              <td class="stack-primary font-medium">{{ lib.name }}</td>
+              <td data-label="Turi" class="text-[color:var(--color-content-muted)]">{{ lib.get_kind_display }}</td>
+              <td data-label="Nusxa" class="table-num">{{ lib.items_total }}</td>
+              <td data-label="Holat">{% if lib.is_active %}{% include "ui/_badge.html" with text="Faol" variant="success" %}{% else %}{% include "ui/_badge.html" with text="Nofaol" variant="neutral" %}{% endif %}</td>
               <td>
                 <div class="table-actions">
                   <a href="{% url 'panel:holdings_edit' 'library' lib.pk %}" class="btn btn-ghost btn-icon btn-sm" aria-label="Tahrirlash">
@@ -81,17 +81,17 @@
   {# ---------------- Nusxa turlari ---------------- #}
   <div x-show="tab === 'type'" x-cloak class="grid grid-cols-1 gap-4 lg:grid-cols-3 [&>*]:min-w-0">
     <div class="lg:col-span-2">
-      <div class="table-wrap">
-        <table class="table">
+      <div class="table-wrap table-stack-wrap">
+        <table class="table table-stack">
           <thead><tr><th>Kod</th><th>Nomi</th><th>Uyga beriladi</th><th>Muddat</th><th class="table-num">Nusxa</th><th></th></tr></thead>
           <tbody>
             {% for it in item_types %}
             <tr>
-              <td class="font-mono text-xs">{{ it.code }}</td>
-              <td class="font-medium">{{ it.name }}</td>
-              <td>{% if it.is_loanable %}{% include "ui/_badge.html" with text="Ha" variant="success" %}{% else %}{% include "ui/_badge.html" with text="Faqat zalda" variant="warning" %}{% endif %}</td>
-              <td>{% if it.default_loan_days %}{{ it.default_loan_days }} kun{% else %}<span class="help">toifadan</span>{% endif %}</td>
-              <td class="table-num">{{ it.items_total }}</td>
+              <td data-label="Kod" class="font-mono text-xs">{{ it.code }}</td>
+              <td class="stack-primary font-medium">{{ it.name }}</td>
+              <td data-label="Uyga beriladi">{% if it.is_loanable %}{% include "ui/_badge.html" with text="Ha" variant="success" %}{% else %}{% include "ui/_badge.html" with text="Faqat zalda" variant="warning" %}{% endif %}</td>
+              <td data-label="Muddat">{% if it.default_loan_days %}{{ it.default_loan_days }} kun{% else %}<span class="help">toifadan</span>{% endif %}</td>
+              <td data-label="Nusxa" class="table-num">{{ it.items_total }}</td>
               <td>
                 <div class="table-actions">
                   <a href="{% url 'panel:holdings_edit' 'type' it.pk %}" class="btn btn-ghost btn-icon btn-sm" aria-label="Tahrirlash">
@@ -136,16 +136,16 @@
   {# ---------------- Javonlar ---------------- #}
   <div x-show="tab === 'shelf'" x-cloak class="grid grid-cols-1 gap-4 lg:grid-cols-3 [&>*]:min-w-0">
     <div class="lg:col-span-2">
-      <div class="table-wrap">
-        <table class="table table-zebra">
+      <div class="table-wrap table-stack-wrap">
+        <table class="table table-stack table-zebra">
           <thead><tr><th>Kod</th><th>Filial</th><th>Yo'nalish</th><th class="table-num">Nusxa</th><th></th></tr></thead>
           <tbody>
             {% for shelf in shelves %}
             <tr>
-              <td class="font-mono text-xs">{{ shelf.code }}</td>
-              <td>{{ shelf.library.name }}</td>
-              <td class="text-[color:var(--color-content-muted)]">{{ shelf.directions }}</td>
-              <td class="table-num">{{ shelf.items_total }}</td>
+              <td class="stack-primary font-mono text-xs">{{ shelf.code }}</td>
+              <td data-label="Filial">{{ shelf.library.name }}</td>
+              <td data-label="Yo'nalish" class="stack-full text-[color:var(--color-content-muted)]">{{ shelf.directions }}</td>
+              <td data-label="Nusxa" class="table-num">{{ shelf.items_total }}</td>
               <td>
                 <div class="table-actions">
                   <a href="{% url 'panel:holdings_edit' 'shelf' shelf.pk %}" class="btn btn-ghost btn-icon btn-sm" aria-label="Tahrirlash">

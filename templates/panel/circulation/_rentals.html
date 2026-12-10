@@ -7,7 +7,7 @@
         {% for rental in page_obj %}
           <tr>
             <td>{% include "panel/circulation/_borrower.html" with patron=rental.patron name=rental.borrower_name %}</td>
-            <td class="min-w-56" data-label="Kitob">
+            <td class="stack-full min-w-56" data-label="Kitob">
               <a href="{% url 'panel:item_detail' rental.copy_id %}" class="hover:underline">{{ rental.copy.book.title }}</a>
               <span class="help block font-mono">{{ rental.copy.barcode|default:rental.copy.inventory_number }}</span>
             </td>

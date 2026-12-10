@@ -69,8 +69,8 @@
   {# --------- O'qish tarixi --------- #}
   <div x-show="tab === 'history'" x-cloak class="panel-in mt-5">
     {% if history %}
-      <div class="table-wrap">
-        <table class="table table-zebra">
+      <div class="table-wrap table-stack-wrap">
+        <table class="table table-stack table-zebra">
           <thead><tr><th>Kitob</th><th>Ochilgan vaqt</th></tr></thead>
           <tbody>
             {% for entry in history %}
@@ -80,7 +80,7 @@
                   {{ entry.book.title|truncatechars:64 }}
                 </a>
               </td>
-              <td>{{ entry.opened_at|date:"d.m.Y H:i" }}</td>
+              <td data-label="Ochilgan vaqt">{{ entry.opened_at|date:"d.m.Y H:i" }}</td>
             </tr>
             {% endfor %}
           </tbody>

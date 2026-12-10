@@ -130,8 +130,8 @@
     <h2 class="section-title !text-xl"><span class="icon-box icon-box-sm">{% include "ui/_icon.html" with name="map-pin" class="size-4.5" %}</span> Fonddagi nusxalar</h2>
     <p class="page-sub">Kitob qaysi bo'limda va qaysi javonda turganini shu yerdan ko'ring.</p>
 
-    <div class="table-wrap mt-4">
-      <table class="table">
+    <div class="table-wrap table-stack-wrap mt-4">
+      <table class="table table-stack">
         <thead>
           <tr>
             <th>Inventar</th>
@@ -144,13 +144,13 @@
         <tbody>
           {% for item in items %}
           <tr>
-            <td class="font-mono text-xs">{{ item.inventory_number }}</td>
-            <td class="text-[color:var(--color-content-muted)]">{{ item.item_type.name|default:"—" }}</td>
-            <td>{{ item.library.name|default:"—" }}</td>
-            <td class="text-[color:var(--color-content-muted)]">
+            <td data-label="Inventar" class="font-mono text-xs">{{ item.inventory_number }}</td>
+            <td data-label="Turi" class="text-[color:var(--color-content-muted)]">{{ item.item_type.name|default:"—" }}</td>
+            <td data-label="Bo'lim">{{ item.library.name|default:"—" }}</td>
+            <td data-label="Javon / joylashuv" class="stack-full text-[color:var(--color-content-muted)]">
               {% if item.shelf_location %}{{ item.shelf_location.directions }}{% else %}{{ item.call_number|default:"—" }}{% endif %}
             </td>
-            <td>
+            <td data-label="Holati">
               {% if item.status == 'AVAILABLE' %}{% include "ui/_badge.html" with text="Mavjud" variant="success" dot=1 %}
               {% elif item.status == 'ON_LOAN' %}{% include "ui/_badge.html" with text="Ijarada" variant="info" dot=1 %}
               {% elif item.status == 'NOT_FOR_LOAN' %}{% include "ui/_badge.html" with text="Faqat zalda" variant="warning" dot=1 %}

@@ -1,8 +1,8 @@
 <input type="hidden" id="crud-page" name="page" value="{{ page_obj.number }}">
 {% if rows %}
   <p class="help mb-2">Jami {{ page_obj.paginator.count }} ta yozuv</p>
-  <div class="table-wrap">
-    <table class="table table-zebra">
+  <div class="table-wrap table-stack-wrap">
+    <table class="table table-stack table-zebra">
       <thead>
         <tr>
           {% for column in resource.columns %}<th class="{% if column.numeric %}table-num{% endif %}">{{ column.label }}</th>{% endfor %}
@@ -15,15 +15,15 @@
         {% for row in rows %}
           <tr>
             {% for column, value in row.cells %}
-              <td class="{% if column.numeric %}table-num{% elif forloop.first %}min-w-48 font-medium{% else %}text-[color:var(--color-content-muted)]{% endif %}">
+              <td {% if not forloop.first %}data-label="{{ column.label }}"{% endif %} class="{% if column.numeric %}table-num{% elif forloop.first %}min-w-48 font-medium{% else %}text-[color:var(--color-content-muted)]{% endif %}">
                 {% if forloop.first and can_edit %}<a href="{{ row.edit_url }}" class="hover:underline">{{ value }}</a>{% else %}{{ value|default_if_none:""|default:"—" }}{% endif %}
               </td>
             {% endfor %}
             {% if resource.usage %}
-              <td class="table-num">{% if row.used and row.usage_url %}<a href="{{ row.usage_url }}" class="underline">{{ row.used }}</a>{% else %}{{ row.used }}{% endif %}</td>
+              <td data-label="{{ resource.usage_label }}" class="table-num">{% if row.used and row.usage_url %}<a href="{{ row.usage_url }}" class="underline">{{ row.used }}</a>{% else %}{{ row.used }}{% endif %}</td>
             {% endif %}
             {% if resource.toggle %}
-              <td>
+              <td data-label="Holati">
                 {% if can_edit %}
                   <button type="button" class="badge {% if row.is_on %}badge-success{% else %}badge-neutral{% endif %} cursor-pointer"
                           hx-post="{{ row.toggle_url }}" hx-include="#crud-q, #crud-page" data-tip="Bosib almashtiring" aria-pressed="{{ row.is_on|yesno:'true,false' }}">
